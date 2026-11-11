@@ -267,6 +267,28 @@ function reviewCard(q, i) {
         <div class="expl" hidden></div>
       </div>`;
   }
+  // اختيار متعدد: أكثر من إجابة صحيحة — يُصحَّح بعد الضغط على «تحقق»
+  if (q.type === 'multi') {
+    return `
+      <div class="card" id="rq${i}">
+        <h3>${i + 1}. ${q.question}</h3>
+        <p class="mu">اختر جميع الإجابات الصحيحة ثم اضغط «تحقق».</p>
+        <div class="opts">${q.options.map((o, j) => `<button class="opt" data-v="${j}" onclick="rvm(${i},${j})"><span class="mk">☐</span> ${o}</button>`).join('')}</div>
+        <button class="btn p" onclick="rvmCheck(${i})">تحقق</button>
+        <div class="fb"></div>
+        <div class="expl" hidden></div>
+      </div>`;
+  }
+  // إجابة قصيرة: تُعرض الإجابة النموذجية عند الطلب (لا تصحيح آلي)
+  if (q.type === 'open') {
+    return `
+      <div class="card" id="rq${i}">
+        <h3>${i + 1}. ${q.question}</h3>
+        <p class="mu">أجب في ذهنك أو على ورقة، ثم أظهر الإجابة النموذجية للمقارنة.</p>
+        <button class="btn p" onclick="rvo(${i})">👁️ أظهر الإجابة النموذجية</button>
+        <div class="expl" hidden></div>
+      </div>`;
+  }
   return '';
 }
 
@@ -297,11 +319,13 @@ function rvc(i) {
   const inp = $('c' + i);
   if (!card || !inp) return;
 
-  const norm = (s) => String(s || '').trim().toLowerCase()
+  const fold = (s) => String(s || '').trim().toLowerCase()
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/[إأآا]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
     .replace(/[()؟?،,.;:!]/g, '').replace(/\s+/g, ' ').trim();
-  const v = norm(inp.value);
-  const ans = norm(q.answer);
-  const correct = v !== '' && v === ans;
+  const v = fold(inp.value);
+  const accepted = [q.answer].concat(q.accept || []).map(fold);
+  const correct = v !== '' && accepted.indexOf(v) >= 0;
 
   inp.disabled = true;
   inp.classList.add(correct ? 'ok' : 'bad');
@@ -312,6 +336,61 @@ function rvc(i) {
     card.querySelector('.opts, .row') ? inp.closest('.row').insertAdjacentElement('afterend', hint) : card.appendChild(hint);
   }
   showReviewFeedback(card, correct, q.explanation);
+}
+
+/* اختيار متعدد: تبديل التحديد ثم تصحيح كامل عند «تحقق» */
+function rvm(i, j) {
+  const q = RQ[i];
+  const card = $('rq' + i);
+  if (!q || !card || q._done) return;
+  q._sel = q._sel || [];
+  const k = q._sel.indexOf(j);
+  if (k >= 0) q._sel.splice(k, 1); else q._sel.push(j);
+  const btn = card.querySelector('.opt[data-v="' + j + '"]');
+  if (!btn) return;
+  const on = q._sel.indexOf(j) >= 0;
+  btn.classList.toggle('sel', on);
+  const mk = btn.querySelector('.mk');
+  if (mk) mk.textContent = on ? '☑' : '☐';
+}
+
+function rvmCheck(i) {
+  const q = RQ[i];
+  const card = $('rq' + i);
+  if (!q || !card || q._done) return;
+  const sel = (q._sel || []).slice().sort();
+  if (!sel.length) { toast('اختر إجابة واحدة على الأقل', 'warn'); return; }
+  q._done = true;
+  const corr = (q.correct || []).slice().sort();
+  const correct = sel.length === corr.length && sel.every((v, k) => v === corr[k]);
+  card.querySelectorAll('.opt').forEach((b) => {
+    b.disabled = true;
+    const j = Number(b.dataset.v);
+    b.classList.remove('sel');
+    if (corr.indexOf(j) >= 0) b.classList.add('ok');
+    else if (sel.indexOf(j) >= 0) b.classList.add('bad');
+    const mk = b.querySelector('.mk');
+    if (mk) mk.textContent = corr.indexOf(j) >= 0 ? '☑' : (sel.indexOf(j) >= 0 ? '✗' : '☐');
+  });
+  const btn = card.querySelector('.btn.p');
+  if (btn) btn.disabled = true;
+  showReviewFeedback(card, correct, q.explanation);
+}
+
+/* إجابة قصيرة: كشف الإجابة النموذجية دون تصحيح آلي */
+function rvo(i) {
+  const q = RQ[i];
+  const card = $('rq' + i);
+  if (!q || !card || q._done) return;
+  q._done = true;
+  const btn = card.querySelector('.btn.p');
+  if (btn) btn.disabled = true;
+  const ex = card.querySelector('.expl');
+  if (ex) {
+    ex.hidden = false;
+    ex.innerHTML = '<b>الإجابة النموذجية:</b> ' + (q.answer || '') +
+      (q.explanation ? '<br><br>💡 ' + q.explanation : '');
+  }
 }
 
 function showReviewFeedback(card, correct, explanation) {

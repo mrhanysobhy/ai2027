@@ -370,3 +370,121 @@ table.t td .tag{display:inline-block;margin:2px 0}
 main>*,#box>*{animation:up .5s both}
 .shk{animation:shk .4s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ═══════════════ مخططات الشرح (HTML بدل الصور) — متجاوبة ═══════════════ */
+.dg-fig{margin:18px 0}
+.dg{
+  position:relative;text-align:start;
+  padding:16px;border:1px solid var(--bd);border-radius:16px;background:var(--bg);
+}
+
+/* المحور / العنوان */
+.dg-hub{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:fit-content;max-width:100%;margin:0 auto;
+  padding:10px 18px;border-radius:999px;
+  background:var(--pr);color:var(--on-pr);
+  font-weight:800;font-size:.95rem;line-height:1.45;text-align:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.14);
+}
+.dg-hub-ic{font-size:1.05em;line-height:1}
+
+/* مسار أفقي: الأهداف */
+.prose ol.dg-nodes{
+  position:relative;display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;margin:0;padding:28px 0 0;list-style:none;
+}
+.prose ol.dg-nodes::before{
+  content:"";position:absolute;top:0;inset-inline:12%;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--pr),var(--pr2));
+}
+.dg-node{
+  position:relative;display:flex;align-items:center;gap:10px;
+  padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);
+  transition:transform .2s,box-shadow .2s;
+}
+.dg-node::before{
+  content:"";position:absolute;top:-28px;inset-inline-start:50%;
+  width:3px;height:28px;margin-inline-start:-1.5px;background:var(--bd2);opacity:.55;
+}
+.dg-node:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.1)}
+
+/* الرقم */
+.dg-num{
+  flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;
+  border-radius:50%;background:var(--pr);color:var(--on-pr);
+  font-weight:800;font-size:.9rem;line-height:1;
+}
+.dg-txt{font-weight:700;font-size:.92rem;line-height:1.55}
+
+/* ركائز: قاعدة + شبكة */
+.dg-found{
+  position:relative;display:flex;align-items:flex-start;gap:12px;
+  margin-top:14px;padding:14px 16px;
+  border:2px solid var(--pr);border-radius:14px;background:var(--card);
+  box-shadow:0 2px 10px rgba(0,0,0,.07);
+}
+.dg-found::before{
+  content:"";position:absolute;top:-14px;inset-inline-start:50%;
+  width:3px;height:14px;margin-inline-start:-1.5px;background:var(--bd2);opacity:.55;
+}
+.dg-found>div{min-width:0}
+.dg-found b{display:block;font-size:1rem;line-height:1.45;margin-bottom:4px}
+.dg-found p{margin:0;font-size:.88rem;line-height:1.75}
+.prose ol.dg-grid{
+  position:relative;display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:16px 0 0;padding:0;list-style:none;
+}
+.prose ol.dg-grid::before{
+  content:"";position:absolute;top:-16px;inset-inline-start:50%;
+  width:3px;height:16px;margin-inline-start:-1.5px;background:var(--bd2);opacity:.55;
+}
+.dg-card{
+  padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);
+  transition:transform .2s,box-shadow .2s;
+}
+.dg-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.dg-card-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.dg-card-h b{font-size:.92rem;line-height:1.45}
+.dg-card p{margin:0;font-size:.88rem;line-height:1.7}
+
+@media(max-width:1000px){
+  .prose ol.dg-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* الهواتف والأجهزة الضيقة: المسار يصبح عموديًا */
+@media(max-width:760px){
+  .dg{padding:14px}
+  .dg-hub{font-size:.9rem;padding:9px 14px}
+  .prose ol.dg-nodes{
+    grid-template-columns:1fr;gap:10px;
+    margin-top:14px;padding:0;padding-inline-start:20px;
+  }
+  .prose ol.dg-nodes::before{
+    inset-inline:auto;inset-inline-start:6px;top:8px;bottom:8px;
+    width:3px;height:auto;background:linear-gradient(180deg,var(--pr),var(--pr2));
+  }
+  .dg-node::before{
+    top:50%;inset-inline-start:-11px;width:11px;height:3px;margin:-1.5px 0 0;
+  }
+  .prose ol.dg-grid{grid-template-columns:1fr}
+}
+
+/* حركة دخول خفيفة (تُلغى تلقائيًا مع تقليل الحركة) */
+@media(prefers-reduced-motion:no-preference){
+  @keyframes dgIn{from{opacity:0;transform:translateY(10px)}}
+  .dg-node,.dg-card,.dg-found{animation:dgIn .45s backwards}
+  .dg-node:nth-child(2),.dg-grid>:nth-child(2){animation-delay:.06s}
+  .dg-node:nth-child(3),.dg-grid>:nth-child(3){animation-delay:.12s}
+  .dg-grid>:nth-child(4){animation-delay:.18s}
+  .dg-grid>:nth-child(5){animation-delay:.24s}
+  .dg-grid>:nth-child(6){animation-delay:.3s}
+}
+
+@media print{.dg-fig{break-inside:avoid}}
+
+/* ═══════════════ المراجعة: اختيار متعدد + إجابة قصيرة ═══════════════ */
+.opt .mk{display:inline-block;min-width:1.15em;font-weight:800;opacity:.75}
+.opt.sel{background:var(--bg)}
+.opt.sel .mk{opacity:1;color:var(--pr)}
+.opt:disabled .mk{opacity:.9}

@@ -49,6 +49,9 @@ function toggleHint(btn) {
 
 function practiceIntro(sbj, entry, lesson, n, partId) {
   const qs = (lesson && lesson.practiceExam && lesson.practiceExam.questions) || [];
+  if (!qs.length) {
+    return '<div class="card" style="text-align:center">✏️ لا يوجد اختبار تجريبي بعد.</div>';
+  }
   return `
     <div class="card" style="text-align:center">
       <h3>✏️ اختبار تجريبي</h3>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الاختبار التجريبي TOFAS – النموذج الثاني</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f4f6;--card:#fff;--ink:#1f2933;--mut:#5f6b7a;--line:#d5dae1;--pri:#1f3a5f;--head:#1f3a5f;--btn:#1f3a5f;--btn2:#16293f;--sel:#e9eef5;--edge:#8593a6;--soft:#eef1f5;--ok:#2e6b45;--okbg:#eef5f0;--bad:#9b2c2c;--badbg:#f9efef}
+*{box-sizing:border-box}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12171e;--card:#1b222c;--ink:#e3e8ee;--mut:#9aa6b4;--line:#333e4c;--pri:#a9c4e8;--head:#18263a;--btn:#35598a;--btn2:#2b4a75;--sel:#26344a;--edge:#5d6b7e;--soft:#242d39;--ok:#7fcf9b;--okbg:#1a2b22;--bad:#f0a0a0;--badbg:#31201f}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8}
+button,input{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--pri);border-radius:6px;padding:8px 18px;font-weight:600;min-height:42px}
+button:hover:not(:disabled){background:var(--soft)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+button.primary:hover:not(:disabled){background:var(--btn2)}
+button:focus-visible,input:focus-visible,.opt:focus-visible{outline:3px solid #6b8cba;outline-offset:2px}
+header{background:var(--head);color:#fff;padding:12px 24px}
+.hd{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.hd h1{margin:0;font-size:20px}
+.hd small{display:block;font-size:13px;font-weight:400;opacity:.85}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.meta span{border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:4px 12px}
+.tmr{direction:ltr;font-variant-numeric:tabular-nums;font-weight:700}
+.meta .low{background:#fff;color:#9b2c2c}
+.side{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.theme{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);padding:4px 14px;min-height:38px;font-size:14px}
+.theme:hover:not(:disabled){background:rgba(255,255,255,.15)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;background:#4a6d99}
+#app{flex:1;width:100%}
+.wrap{max-width:860px;margin:28px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px 28px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:20px;color:var(--pri);border-bottom:2px solid var(--line);padding-bottom:8px}
+.card h3{font-size:16px;margin:18px 0 6px;color:var(--pri)}
+.card ul,.card ol{margin:6px 0;padding-inline-start:22px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.facts div{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px;text-align:center}
+.facts b{display:block;font-size:22px;color:var(--pri)}
+label{display:block;font-weight:700;margin-bottom:6px}
+input[type=text]{width:100%;padding:11px 14px;border:1px solid var(--edge);border-radius:6px;font-size:17px;background:var(--card);color:var(--ink)}
+input[aria-invalid=true]{border-color:var(--bad)}
+.err{color:var(--bad);min-height:1.8em;margin:4px 0;font-size:14px}
+.exam{max-width:1150px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}
+.exam .card{margin:0;padding:18px 20px}
+.qt{font-weight:700;font-size:18px;margin:0 0 12px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.code{direction:ltr;text-align:left;font:15px/1.65 Consolas,"Courier New",monospace}
+.out{direction:rtl;unicode-bidi:plaintext;text-align:center;font:600 18px/1.8 Cairo,Tahoma,sans-serif}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.choices{margin:0;min-width:0;background:var(--card);border:2px solid var(--pri);border-radius:10px;padding:8px 14px 4px}
+.choices legend{font-weight:700;color:var(--pri);padding:0 10px}
+.opt{display:flex;width:100%;text-align:right;padding:0;margin-bottom:10px;background:var(--card);color:var(--ink);border:2px solid var(--edge);border-radius:8px;overflow:hidden;font-weight:400}
+.opt .n{flex:none;width:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--soft);border-inline-end:2px solid var(--edge);font-weight:700;font-size:18px;color:var(--pri)}
+.opt .c{flex:1;min-width:0;padding:12px 16px;display:flex;flex-direction:column;justify-content:center}
+.opt:hover{border-color:var(--pri)}
+.opt.sel{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri);background:var(--sel)}.opt.sel .n{background:var(--btn);color:#fff}
+.exp{margin-top:14px;border:1px solid var(--line);border-inline-start:4px solid var(--pri);border-radius:6px;padding:10px 14px;font-size:15px}
+.tok{color:var(--ok)}.tno{color:var(--bad)}
+.nav{max-width:1150px;margin:0 auto 20px;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nav .sp{flex:1}
+.ov{position:fixed;inset:0;background:rgba(20,28,40,.55);display:flex;align-items:center;justify-content:center;z-index:5;padding:16px}
+.pn{background:var(--card);border-radius:8px;padding:22px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.pn h2{margin:0 0 8px;font-size:19px;color:var(--pri)}
+.qlist{max-width:1150px;margin:0 auto 16px;padding:0 16px;font-weight:700;color:var(--pri)}
+.qlist small{font-weight:400;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:6px}
+.grid button{padding:4px}
+.grid .done,.grid .done:hover:not(:disabled){background:var(--btn);border-color:var(--btn);color:#fff}
+.grid .cq{box-shadow:0 0 0 3px #6b8cba}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px}
+th,td{border:1px solid var(--line);padding:9px 14px;text-align:right}
+th{background:var(--soft);width:34%;color:var(--pri)}
+.verdict{text-align:center;font-weight:700;font-size:18px;padding:10px;border-radius:6px;margin-bottom:16px;border:1px solid}
+.verdict.pass{color:var(--ok);background:var(--okbg);border-color:var(--ok)}
+.verdict.fail{color:var(--bad);background:var(--badbg);border-color:var(--bad)}
+.rv{border-inline-start:4px solid var(--ok);padding:14px 18px}.rv.w{border-inline-start-color:var(--bad)}
+footer{text-align:center;padding:14px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);background:var(--card)}
+@media(max-width:800px){.exam{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){header{padding:10px 14px}.card{padding:18px 16px}.facts{grid-template-columns:1fr}.nav button{flex:1;padding:6px 8px;font-size:14px}.nav .sp{display:none}.code{font-size:13px}}
+@media print{:root[data-theme=dark]{--bg:#fff;--card:#fff;--ink:#000;--mut:#444;--line:#bbb;--pri:#1f3a5f;--soft:#eef1f5;--ok:#2e6b45;--okbg:#eef5f0;--bad:#9b2c2c;--badbg:#f9efef}.theme{display:none}header{color:#000;background:#fff;border-bottom:2px solid #000}.row,.rv,footer,.review-title{display:none!important}body{background:#fff;min-height:0}.meta{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main id="app"></main>
+<footer>اختبار تجريبي TOFAS – لغة JavaScript – النموذج الثاني</footer>
+<script>
+// [النوع, نص/كود, الخيارات (الصحيح أولاً), الشرح]  النوع 0: ناتج الكود | 1: اختر الكود
+const Q=[
+[1,"9\n9",["console.log(6 + 3);\nconsole.log(3 * 3);","console.log(6 + 3);\nconsole.log(3 / 3);","6 + 3;\n3 * 3;","6 + 3;\n3 / 3;"],"الأمر console.log هو الذي يطبع الناتج؛ العمليتان 6 + 3 و 3 * 3 تعطيان 9 و 9. أما بدون console.log فلا يظهر شيء، والقسمة 3 / 3 تعطي 1."],
+[0,"let num = 8;\nlet ans = 0;\n\nnum = ans;\nconsole.log(num);\nans = num + 20;\nconsole.log(ans);",["0\n20","8\n0","8\n28","0\n28"],"السطر num = ans يجعل num تساوي 0 فتطبع 0، ثم تصبح ans = 0 + 20 = 20 فتطبع 20."],
+[1,"JavaScript\nالبرمجة ممتعة.",["let num = 2;\nlet text1 = \"JavaScript\";\nlet text2 = \"البرمجة ممتعة.\";\n\nif (num == 2) {\n    console.log(text1);\n}\nconsole.log(text2);","let num = 2;\nlet text1 = \"JavaScript\";\nlet text2 = \"البرمجة ممتعة.\";\n\nnum == 2 {\n    text1;\n}\ntext2;","let num = 2;\nlet text1 = \"JavaScript\";\nlet text2 = \"البرمجة ممتعة.\";\n\nnum == 2 {\n    console.log(text1);\n}\nconsole.log(text2);","let num = 2;\nlet text1 = \"JavaScript\";\nlet text2 = \"البرمجة ممتعة.\";\n\nif (num == 2) {\n    text1;\n}\ntext2;"],"الشرط num == 2 صحيح فيُطبع text1، ثم يُطبع text2 دائمًا. بقية الخيارات ينقصها كلمة if أو الأمر console.log."],
+[1,"200",["let num1 = 10;\nlet num2 = 20;\n\nif (num2 > num1) {\n    console.log(num1 * num2);\n}","let num1 = 10;\nlet num2 = 20;\n\nelse (num2 > num1) {\n    console.log(num1 + num2);\n}","let num1 = 10;\nlet num2 = 20;\n\nif (num2 > num1) {\n    console.log(num1 + num2);\n}","let num1 = 10;\nlet num2 = 20;\n\nelse (num2 > num1) {\n    console.log(num1 * num2);\n}"],"10 × 20 = 200 والشرط 20 > 10 صحيح. كلمة else لا تأتي بدون if، وعامل + يعطي 30."],
+[0,"let temp = 35;\n\nif (temp < 20) {\n    console.log(\"الجو بارد.\");\n} else {\n    console.log(\"الجو حار.\");\n}\ntemp = 18;\nconsole.log(temp);",["الجو حار.\n18","35","18","الجو حار.\n35"],"35 ليست أصغر من 20 فيُنفَّذ else ويُطبع «الجو حار.»، ثم تصبح temp تساوي 18 فتُطبع 18."],
+[1,"صباح النشاط",["let time = 7;\nlet str = \"مرحباً.\";\n\nif (time == 7) {\n    str = \"صباح النشاط\";\n}\nconsole.log(str);","let time = 7;\nlet str = \"مرحباً.\";\n\nconsole.log (time == 7) {\n    str = \"صباح النشاط\";\n}\nconsole.log(str);","let time = 7;\nlet str = \"مرحباً.\";\n\nif (time > 7) {\n    str = \"صباح النشاط\";\n}\nconsole.log(str);","let time = 7;\nlet str = \"مرحباً.\";\n\nconsole.log (time > 7) {\n    str = \"صباح النشاط\";\n}\nconsole.log(str);"],"time تساوي 7 فيتحقق الشرط time == 7 وتتغير قيمة str. الشرط time > 7 غير صحيح، ولا يصح كتابة كتلة أوامر بعد console.log."],
+[0,"console.log(4 * 3);\nconsole.log(9 + 4);",["12\n13","7\n13","7\n36","12\n36"],"4 × 3 = 12 ثم 9 + 4 = 13."],
+[1,"أهلاً بكم.",["let welcome = \"أهلاً بكم.\";\n\nconsole.log(welcome);","let welcome \"أهلاً بكم.\";\n\nconsole.log(welcome);","let welcome = \"أهلاً بكم.\";\n\nconsole.log = welcome;","let welcome \"أهلاً بكم.\";\n\nconsole.log = welcome;"],"تُسند القيمة للمتغير بعلامة = ويُطبع بالأمر console.log(welcome). حذف = أو كتابة console.log = welcome يسبب خطأ أو لا يطبع شيئًا."],
+[0,"let status = \"متصل\";\n\nconsole.log(status);\nstatus = \"غير متصل\";\nconsole.log(status);",["متصل\nغير متصل","متصل\nمتصل","غير متصل\nمتصل","غير متصل\nغير متصل"],"تُطبع القيمة الأولى ثم تتغير قيمة status فتُطبع القيمة الجديدة."],
+[0,"let drink = \"شاي\";\n\ndrink = \"عصير برتقال\";\nconsole.log(drink);",["عصير برتقال","شاي","drink, شاي","drink, عصير برتقال"],"آخر قيمة أُسندت للمتغير هي «عصير برتقال»، و console.log(drink) تطبع قيمته لا اسمه."],
+[1,"خصم 20% على المنتجات التي يزيد سعرها عن 500 جنيه!\nلذلك، هذا المنتج عليه خصم!",["let price = 800;\n\nconsole.log(\"خصم 20% على المنتجات التي يزيد سعرها عن 500 جنيه!\");\nif (price > 500) {\n    console.log(\"لذلك، هذا المنتج عليه خصم!\");\n}","let price = 800;\n\nconsole.log(\"خصم 20% على المنتجات التي يزيد سعرها عن 500 جنيه!\");\n(price > 500) {\n    console.log(\"لذلك، هذا المنتج عليه خصم!\");\n}","let price = 800;\n\nconsole.log(\"خصم 20% على المنتجات التي يزيد سعرها عن 500 جنيه!\");\nif {\n    console.log(\"لذلك، هذا المنتج عليه خصم!\");\n}","let price = 800;\n\nconsole.log(\"خصم 20% على المنتجات التي يزيد سعرها عن 500 جنيه!\");\nif {\n    console.log(\"لذلك، هذا المنتج عليه خصم!\");\n} (price > 500)"],"الجملة الأولى تُطبع دائمًا، والثانية داخل if لأن 800 > 500. بقية الخيارات ينقصها if أو الشرط أو موضع الشرط خاطئ."],
+[1,"5",["if (3 < 7) {\n    console.log(10 / 2);\n}","(3 < 7) {\n    console.log(10 / 2);\n}","(3 < 7) {\n    console.log(10 * 2);\n}","if (3 < 7) {\n    console.log(10 * 2);\n}"],"الشرط 3 < 7 صحيح و 10 ÷ 2 = 5. كلمة if لازمة، وعامل * يعطي 20."],
+[1,"عدد الأقلام أكبر.",["let bookCount = 4;\nlet penCount = 9;\n\nif (bookCount > penCount) {\n    console.log(\"عدد الكتب أكبر.\");\n} else {\n    console.log(\"عدد الأقلام أكبر.\");\n}","let bookCount = 4;\nlet penCount = 9;\n\nif (bookCount > penCount) {\n    console.log(\"عدد الكتب أكبر.\");\n    else {\n    console.log(\"عدد الأقلام أكبر.\");\n    }\n}","let bookCount = 4;\nlet penCount = 9;\n\nif (bookCount > penCount) {\n    console.log(\"عدد الكتب أكبر.\");\n} else (bookCount < penCount) {\n    console.log(\"عدد الأقلام أكبر.\");\n}","let bookCount = 4;\nlet penCount = 9;\n\nif (bookCount > penCount) {\n    console.log(\"عدد الكتب أكبر.\");\n}\nif (else) {\n    console.log(\"عدد الأقلام أكبر.\");\n}"],"4 ليست أكبر من 9 فيُنفَّذ else. كلمة else لا تأخذ شرطًا، وتأتي بعد قوس if المغلق مباشرة."],
+[1,"صرفت كل المبلغ.",["let book = 50;\nlet num = 4;\nlet money = 200;\n\nmoney = money - book * num;\nif (money == 0) {\n    console.log(\"صرفت كل المبلغ.\");\n} else {\n    console.log(\"ما زال معك مال.\");\n}","let book = 50;\nlet num = 4;\nlet money = 200;\n\nmoney = money - book + num;\nif (money == 0) {\n    console.log(\"صرفت كل المبلغ.\");\n} else {\n    console.log(\"ما زال معك مال.\");\n}","let book = 50;\nlet num = 4;\nlet money = 200;\n\nmoney = money - book * num;\nif (money = 0) {\n    console.log(\"صرفت كل المبلغ.\");\n} else {\n    console.log(\"ما زال معك مال.\");\n}","let book = 50;\nlet num = 4;\nlet money = 200;\n\nmoney = money - book + num;\nif (money = 0) {\n    console.log(\"صرفت كل المبلغ.\");\n} else {\n    console.log(\"ما زال معك مال.\");\n}"],"50 × 4 = 200 فيصبح money يساوي 0 ويتحقق الشرط money == 0. استخدام + يغيّر الناتج، واستخدام = بدل == يسند القيمة ولا يقارن."],
+[1,"مساء الخير.\nتناولت الغداء\nسأعود إلى المنزل في الساعة 3.",["let time = 13;\n\nif (time == 13) {\n    console.log(\"مساء الخير.\");\n}\nif (time > 12) {\n    console.log(\"تناولت الغداء\");\n} else {\n    console.log(\"لم أتناول الغداء بعد\");\n}\nconsole.log(\"سأعود إلى المنزل في الساعة 3.\");","let time = 13;\n\nif (time > 13) {\n    console.log(\"مساء الخير.\");\n}\nif (time > 12) {\n    console.log(\"تناولت الغداء\");\n}\nconsole.log(\"لم أتناول الغداء بعد\");\nconsole.log(\"سأعود إلى المنزل في الساعة 3.\");","let time = 13;\n\nif (time > 13) {\n    console.log(\"مساء الخير.\");\n}\nif (time > 12) {\n    console.log(\"تناولت الغداء\");\n} else {\n    console.log(\"لم أتناول الغداء بعد\");\n}\nconsole.log(\"سأعود إلى المنزل في الساعة 3.\");","let time = 13;\n\nif (time == 13) {\n    console.log(\"مساء الخير.\");\n}\nif (time > 12) {\n    console.log(\"تناولت الغداء\");\n}\nconsole.log(\"لم أتناول الغداء بعد\");\nconsole.log(\"سأعود إلى المنزل في الساعة 3.\");"],"time تساوي 13 فتُطبع «مساء الخير.»، و 13 > 12 فتُطبع «تناولت الغداء» ويُتجاهل else، ثم تُطبع الجملة الأخيرة دائمًا."],
+[1,"السيارة أثقل وزناً",["let carWeight = 1500;\nlet bikeWeight = 15;\n\nif (carWeight > bikeWeight) {\n    console.log(\"السيارة أثقل وزناً\");\n} else {\n    console.log(\"الدراجة أثقل وزناً\");\n}","let carWeight = 1500;\nlet bikeWeight = 15;\n\nif (carWeight == bikeWeight) {\n    console.log(\"السيارة أثقل وزناً\");\n} else {\n    console.log(\"الدراجة أثقل وزناً\");\n}","carWeight 1500;\nbikeWeight 15;\n\nif (carWeight == bikeWeight) {\n    console.log(\"السيارة أثقل وزناً\");\n} else {\n    console.log(\"الدراجة أثقل وزناً\");\n}","carWeight 1500;\nbikeWeight 15;\n\nif (carWeight > bikeWeight) {\n    console.log(\"السيارة أثقل وزناً\");\n} else {\n    console.log(\"الدراجة أثقل وزناً\");\n}"],"1500 أكبر من 15 فيتحقق شرط >. الشرط == لا يتحقق لأن القيمتين مختلفتان، ونقص let أو علامة = يسبب خطأ."],
+[1,"ممتاز!",["let score = 90;\nlet passMark = 60;\n\nif (score < passMark) {\n    console.log(\"حاول مرة أخرى\");\n} else {\n    console.log(\"ممتاز!\");\n}","let score = 90;\nlet passMark = 60;\n\nif (score > passMark) {\n    console.log(\"حاول مرة أخرى\");\n} else {\n    console.log(\"ممتاز!\");\n}","let score = 90;\nlet passMark = 60;\n\nif (score < passMark) {\n    console.log(\"حاول مرة أخرى\");\n    else {\n        console.log(\"ممتاز!\");\n    }\n}","let score = 90;\nlet passMark = 60;\n\nif (score > passMark) {\n    console.log(\"حاول مرة أخرى\");\n    else {\n        console.log(\"ممتاز!\");\n    }\n}"],"90 ليست أصغر من 60 فيُنفَّذ else وتظهر «ممتاز!». الشرط score > passMark صحيح فيطبع الجملة الخطأ، وكتابة else داخل if خطأ."],
+[0,"let num1 = 9;\nlet num2 = 4;\nlet ans = 0;\n\nif (num1 < num2) {\n    ans = num1;\n} else if (num1 == num2) {\n    ans = num1 + num2;\n} else {\n    ans = num1 - num2;\n}\nconsole.log(ans);",["5","9","4","13"],"9 ليست أصغر من 4 ولا تساويها، فيُنفَّذ else وتصبح ans = 9 - 4 = 5."],
+[1,"الشرطة\nالإسعاف",["let num = 122;\n\nif (num == 122) {\n    console.log(\"الشرطة\");\n}\nnum = 123;\nif (num == 123) {\n    console.log(\"الإسعاف\");\n}","let num = 122;\n\nif (num == 122) {\n    (\"الشرطة\");\n}\nnum = 123;\nif (num == 123) {\n    (\"الإسعاف\");\n}","let num = 122;\n\nif (num == 123) {\n    (\"الإسعاف\");\n}\nnum = 123;\nif (num == 122) {\n    (\"الشرطة\");\n}","let num = 122;\n\nif (num == 123) {\n    console.log(\"الإسعاف\");\n}\nnum = 123;\nif (num == 122) {\n    console.log(\"الشرطة\");\n}"],"القيمة 122 تطبع «الشرطة»، ثم تتغير إلى 123 فتطبع «الإسعاف». النص بدون console.log لا يظهر، وترتيب الشروط الخطأ لا يطبع شيئًا."],
+[1,"القاهرة\nالإسكندرية",["let city = \"القاهرة\";\n\nconsole.log(city);\ncity = \"الإسكندرية\";\nconsole.log(city);","let city = \"القاهرة\";\n\ncity - \"الإسكندرية\";\nconsole.log(city);\nconsole.log(city);","let city = \"القاهرة\";\n\nconsole.log(city);\ncity - \"الإسكندرية\";\nconsole.log(city);","let city = \"القاهرة\";\n\ncity = \"الإسكندرية\";\nconsole.log(city);\nconsole.log(city);"],"تُطبع «القاهرة» قبل تغيير القيمة، ثم تُسند «الإسكندرية» بعلامة = وتُطبع. علامة - لا تُسند قيمة، وإسناد القيمة الجديدة قبل أول طباعة يطبعها مرتين."]
+];
+const ALL=Q.slice(),DUR=2400,PASS=80;
+const $=id=>document.getElementById(id);
+const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+let SET=ALL,N=ALL.length,O,A,cur,W=[],NAME="",TL=DUR,TI=null,RT=false,RUN=false;
+
+function head(right){const dark=document.documentElement.dataset.theme=="dark";$("hd").innerHTML=`<div class="hd"><h1>الاختبار التجريبي TOFAS<small>أساسيات البرمجة بلغة JavaScript – النموذج الثاني</small></h1><div class="side">${right||""}<button type="button" class="theme" id="th" onclick="toggleTheme()">${dark?"☀ الوضع النهاري":"☾ الوضع الليلي"}</button></div></div>`}
+function setTheme(t){document.documentElement.dataset.theme=t}
+function toggleTheme(){const t=document.documentElement.dataset.theme=="dark"?"light":"dark";setTheme(t);try{localStorage.setItem("tofas-theme",t)}catch(e){}$("th").textContent=t=="dark"?"☀ الوضع النهاري":"☾ الوضع الليلي"}
+let TH=null;try{TH=localStorage.getItem("tofas-theme")}catch(e){}
+setTheme(TH||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+
+/* صفحة البداية */
+function home(){clearInterval(TI);RUN=false;RT=false;SET=ALL;N=SET.length;head();
+$("app").innerHTML=`<div class="wrap">
+<section class="card"><h2>تعليمات الاختبار</h2>
+<div class="facts"><div><b>${ALL.length}</b>عدد الأسئلة</div><div><b>${DUR/60} دقيقة</b>زمن الاختبار</div><div><b>${PASS}%</b>نسبة النجاح</div></div>
+<h3>طريقة الإجابة</h3><ul>
+<li>لكل سؤال أربعة خيارات، واحد منها فقط صحيح. اضغط على الخيار لتسجيل إجابتك.</li>
+<li>يمكنك تغيير إجابتك في أي وقت قبل إنهاء الاختبار.</li>
+<li><b>لا يظهر التصحيح أثناء الاختبار.</b> تظهر النتيجة والإجابات الصحيحة وشرحها بعد إنهائه.</li>
+<li>يتغير ترتيب الأسئلة والاختيارات في كل محاولة.</li>
+<li>الأسئلة نوعان: تحديد ناتج تنفيذ كود، أو اختيار الكود الذي يعطي ناتجًا معينًا.</li></ul>
+<h3>أزرار التحكم</h3><ul>
+<li><b>الوضع الليلي / النهاري:</b> زر أعلى الصفحة لتغيير مظهر الاختبار.</li>
+<li><b>السابق / التالي:</b> للتنقل بين الأسئلة.</li>
+<li><b>قائمة الأسئلة:</b> تظهر مع كل سؤال، اضغط على رقم السؤال للانتقال إليه. الرقم الملوّن تمت الإجابة عنه.</li>
+<li><b>إنهاء الاختبار:</b> يظهر في السؤال الأخير فقط. وينتهي الاختبار تلقائيًا عند انتهاء الوقت.</li></ul>
+<h3>تنبيه</h3><p style="margin:0">لا تُعِد تحميل الصفحة ولا تغلقها أثناء الاختبار، حتى لا تفقد إجاباتك.</p></section>
+<form class="card" id="f" novalidate><h2>بيانات الطالب</h2>
+<label for="nm">اسم الطالب ثلاثيًا</label>
+<input type="text" id="nm" maxlength="80" autocomplete="name" placeholder="الاسم – اسم الأب – اسم الجد" value="${E(NAME)}" aria-describedby="er">
+<div class="err" id="er" role="alert"></div>
+<button type="submit" class="primary">بدء الاختبار</button></form></div>`;
+$("f").onsubmit=e=>{e.preventDefault();const i=$("nm"),v=i.value.trim().replace(/\s+/g," "),m=checkName(v);
+if(m){$("er").textContent=m;i.setAttribute("aria-invalid","true");i.focus();return}NAME=v;start()};
+scrollTo(0,0)}
+function checkName(v){if(!v)return"من فضلك اكتب اسمك ثلاثيًا للدخول إلى الاختبار.";
+if(!/^[ء-ٰٟ-ۓA-Za-z' -]+$/.test(v))return"يجب أن يحتوي الاسم على حروف فقط، دون أرقام أو رموز.";
+/* الأسماء المركبة (عبد الله، أبو بكر، نور الدين) تُحسب اسمًا واحدًا */
+const p=v.replace(/(^| )(عبد|أبو|ابو) /g,"$1$2_").replace(/ (الدين|الله|الإسلام|الاسلام)(?= |$)/g,"_$1").split(" ");
+if(p.length<3||p.some(x=>x.replace(/[^ء-يٱ-ۓA-Za-z]/g,"").length<2))return"الاسم غير مكتمل: اكتب الاسم واسم الأب واسم الجد.";return""}
+
+/* الاختبار */
+function start(){SET=sh(SET);N=SET.length;O=SET.map(q=>sh(q[2].map((t,i)=>({t,c:i==0}))));A=Array(N).fill(null);cur=0;TL=DUR;RUN=true;clearInterval(TI);if(!RT)TI=setInterval(tick,1000);draw();scrollTo(0,0)}
+function tick(){TL--;const e=$("tmv");if(e){e.textContent=fmt(Math.max(TL,0));e.classList.toggle("low",TL<=300)}if(TL<=0)fin(true)}
+function draw(){const q=SET[cur],t=q[0];
+head(`<div class="meta"><span>الطالب: ${E(NAME)}</span><span>السؤال ${cur+1} من ${N}</span>${RT?"<span>مراجعة الأخطاء</span>":`<span class="tmr${TL<=300?" low":""}" id="tmv">${fmt(Math.max(TL,0))}</span>`}</div>`);
+const opts=O[cur].map((o,i)=>`<button type="button" class="opt${A[cur]===i?" sel":""}" onclick="pick(${i})" aria-pressed="${A[cur]===i}"><span class="n">${i+1}</span><span class="c"><pre class="${t?"code":"out"}">${E(o.t)}</pre></span></button>`).join("");
+$("app").innerHTML=`<div class="bar"><i style="width:${A.filter(a=>a!==null).length/N*100}%"></i></div>
+<div class="exam"><section class="card"><p class="qt">${t?"حدد البرنامج الذي يقوم بإخراج ما يلي:":"ما ناتج تنفيذ الكود التالي؟"}</p>
+<div class="box"><pre class="${t?"out":"code"}">${E(q[1])}</pre></div></section><fieldset class="choices"><legend>الاختيارات</legend>${opts}</fieldset></div>
+<nav class="qlist" aria-label="قائمة الأسئلة"><div>قائمة الأسئلة <small>(أجبت عن ${A.filter(a=>a!==null).length} من ${N})</small></div><div class="grid">${A.map((a,i)=>`<button class="${a===null?"":"done"}${i==cur?" cq":""}" onclick="cur=${i};draw()" aria-label="السؤال ${i+1}"${i==cur?' aria-current="true"':""}>${i+1}</button>`).join("")}</div></nav>
+<div class="nav"><button onclick="go(-1)" ${cur==0?"disabled":""}>السابق</button><button class="primary" onclick="go(1)" ${cur==N-1?"disabled":""}>التالي</button>${cur==N-1?`<span class="sp"></span><button class="primary" onclick="askFin()">إنهاء الاختبار</button>`:""}</div>`}
+function pick(i){A[cur]=i;draw()}
+function go(d){cur+=d;draw();scrollTo(0,0)}
+function closeOv(){document.querySelectorAll(".ov").forEach(x=>x.remove())}
+function modal(html){closeOv();const d=document.createElement("div");d.className="ov";d.onclick=e=>{if(e.target==d)d.remove()};d.innerHTML=`<div class="pn" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(d)}
+function askFin(){const un=A.filter(a=>a===null).length;if(!un)return fin();modal(`<h2>إنهاء الاختبار</h2><p>عدد الأسئلة التي لم تُجب عنها: ${un}. هل تريد إنهاء الاختبار؟</p><div class="row"><button class="primary" onclick="fin()">نعم، إنهاء</button><button onclick="closeOv()">العودة للاختبار</button></div>`)}
+
+/* النتيجة */
+function fin(auto){clearInterval(TI);RUN=false;closeOv();const used=DUR-Math.max(TL,0);
+const good=i=>A[i]!==null&&O[i][A[i]].c;
+const s=SET.filter((q,i)=>good(i)).length,p=Math.round(s/N*100),pass=p>=PASS;W=SET.filter((q,i)=>!good(i));
+const rows=SET.map((q,i)=>{const ok=good(i),c=O[i].findIndex(o=>o.c);return `<section class="card rv ${ok?"":"w"}"><b class="${ok?"tok":"tno"}">السؤال ${i+1}: ${ok?"✓ إجابة صحيحة":A[i]===null?"✕ لم تتم الإجابة":"✕ إجابة خاطئة"}</b><div class="box" style="margin:8px 0"><pre class="${q[0]?"out":"code"}">${E(q[1])}</pre></div>${ok?"":`<div>${A[i]===null?"":`إجابتك: الخيار ${A[i]+1}<div class="box"><pre class="${q[0]?"code":"out"}">${E(O[i][A[i]].t)}</pre></div>`}الإجابة الصحيحة: الخيار ${c+1}<div class="box"><pre class="${q[0]?"code":"out"}">${E(q[2][0])}</pre></div></div>`}<div class="exp">${E(q[3])}</div></section>`}).join("");
+head();
+$("app").innerHTML=`<div class="wrap"><section class="card"><h2>${RT?"نتيجة مراجعة الأسئلة الخاطئة":"نتيجة الاختبار"}</h2>
+<table><tr><th>اسم الطالب</th><td>${E(NAME)}</td></tr><tr><th>الدرجة</th><td>${s} من ${N}</td></tr><tr><th>النسبة المئوية</th><td>${p}%</td></tr>${RT?"":`<tr><th>الزمن المستغرق</th><td>${fmt(used)} من ${fmt(DUR)}${auto?" (انتهى الوقت)":""}</td></tr>`}<tr><th>التاريخ</th><td>${new Date().toLocaleDateString("ar-EG",{year:"numeric",month:"long",day:"numeric"})}</td></tr></table>
+${RT?"":`<div class="verdict ${pass?"pass":"fail"}">${pass?"ناجح – تهانينا، لقد اجتزت الاختبار التجريبي":"لم تجتز الاختبار – راجع أخطاءك وحاول مرة أخرى"}</div>`}
+<div class="row"><button class="primary" onclick="print()">طباعة النتيجة</button>${W.length?`<button onclick="retryWrong()">مراجعة الأسئلة الخاطئة (${W.length})</button>`:""}<button onclick="resetAll()">إعادة الاختبار كاملًا</button><button onclick="NAME='';home()">طالب جديد</button></div></section>
+<h3 class="review-title">مراجعة الإجابات</h3>${rows}</div>`;scrollTo(0,0)}
+function retryWrong(){RT=true;SET=W.slice();start()}
+function resetAll(){RT=false;SET=ALL;start()}
+addEventListener("beforeunload",e=>{if(RUN){e.preventDefault();e.returnValue=""}});
+home();
+</script>
+</body>
+</html>

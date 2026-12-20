@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبارات الحاسب والأمن السيبراني</title>
+<style>
+:root{--ink:#14213d;--mute:#5b6577;--bg:#eef2f7;--card:#fff;--line:#d5dce6;--main:#1d4ed8;--ok:#0f7b45;--okbg:#e3f6ec;--bad:#b42318;--badbg:#fdeceb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8;min-height:100vh}
+main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;margin:12px 0 6px}
+p.sub{color:var(--mute);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.pick{display:block;width:100%;text-align:right;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px;cursor:pointer}
+.pick:hover,.pick:focus-visible{border-color:var(--main);outline:none}
+.pick b{display:block;font-size:1.2rem}
+.pick span{color:var(--mute);font-size:.95rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:var(--mute);font-size:.95rem}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--main);width:0;transition:width .3s}
+.kind{display:inline-block;font-size:.85rem;color:var(--main);margin-bottom:6px}
+.q{font-size:1.2rem;font-weight:600;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:right;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:11px 14px;margin-bottom:10px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--main)}
+.opt:focus-visible{outline:3px solid #93b4ff}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{margin:14px 0 0;padding:12px 14px;border-radius:8px;font-weight:600}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--bad)}
+.btn{font:inherit;font-weight:600;background:var(--main);color:#fff;border:0;border-radius:8px;padding:10px 22px;cursor:pointer;margin-top:16px}
+.btn.alt{background:#fff;color:var(--main);border:2px solid var(--main);margin-inline-start:8px}
+.score{font-size:2.6rem;font-weight:700;margin:4px 0}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev p{margin:2px 0}
+.wrong{color:var(--bad)}.right{color:var(--ok)}
+.ask{margin-top:14px;border-color:var(--bad)}.ask p{margin:0}.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.nav button{font:inherit;font-weight:600;background:#fff;color:var(--main);border:2px solid var(--line);border-radius:8px;padding:8px 16px;cursor:pointer}
+.nav button:hover:not(:disabled){border-color:var(--main)}
+.nav button:disabled{opacity:.4;cursor:default}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+  <h1>اختبارات تفاعلية</h1>
+  <p class="sub">اختر الاختبار الذي تريد حله. كل اختبار من 25 سؤالاً، ويظهر التصحيح فور اختيارك للإجابة.</p>
+  <button class="pick" data-k="pc"><b>اختبار مبادئ الحاسب</b><span>25 سؤالاً: صواب وخطأ، واختيار من متعدد</span></button>
+  <button class="pick" data-k="cy"><b>اختبار الأمن السيبراني</b><span>25 سؤالاً: صواب وخطأ، واختيار من متعدد</span></button>
+</section>
+
+<section id="quiz" hidden>
+  <div class="top"><span id="name"></span><span id="count"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="card">
+    <span class="kind" id="kind"></span>
+    <p class="q" id="q"></p>
+    <div id="opts"></div>
+    <div id="fb" class="fb" hidden></div>
+    <button class="btn" id="next" hidden></button>
+  </div>
+  <div class="nav">
+    <button id="prev">السؤال السابق ▶</button>
+    <button id="homeBtn">القائمة الرئيسية</button>
+  </div>
+  <div class="card ask" id="ask" hidden>
+    <p>العودة للقائمة الرئيسية ستنهي الاختبار الحالي ولن تُحفظ إجاباتك. هل تريد المتابعة؟</p>
+    <button class="btn" id="yes">نعم، العودة للرئيسية</button>
+    <button class="btn alt" id="no">متابعة الاختبار</button>
+  </div>
+</section>
+
+<section id="res" hidden>
+  <div class="card">
+    <h1 id="rname"></h1>
+    <div class="score" id="score"></div>
+    <p id="msg"></p>
+    <button class="btn" id="again">إعادة الاختبار</button>
+    <button class="btn alt" id="menu">القائمة الرئيسية</button>
+  </div>
+  <h2 id="rh"></h2>
+  <div class="card" id="rev"></div>
+</section>
+</main>
+
+<script>
+const TF=["صواب ✓","خطأ ✗"];
+const tf=(q,a)=>({q,o:TF,a:a?0:1,t:"صواب أم خطأ؟"});
+const mc=(q,o,a)=>({q,o,a,t:"اختر الإجابة الصحيحة"});
+
+const EXAMS={
+pc:{name:"اختبار مبادئ الحاسب",items:[
+tf("برنامج Word هو أحد برامج المجموعة Office مفتوحة المصدر",0),
+tf("النص المكتوب لا يمكن إجراء عمليات التدقيق الإملائي والنحوي له",0),
+tf("قلم الكتابة يشير إلى نقطة الإدراج",1),
+tf("حفظ باسم Save As يستخدم لتخزين الملفات بتنسيقات أخرى",1),
+tf("مطور البرامج يُنشئ البنية التقنية لمواقع الويب والتأكد من سهولة الوصول لصفحات الموقع والتعامل مع المتصفحات",0),
+tf("يظهر اسم البرنامج واسم الملف النشط بشريط التبويبات",0),
+tf("الملف هو المستند المكتوب ويحفظ بالذاكرة المؤقتة RAM لحين تخزينه وحفظه",1),
+tf("جهاز الحاسب الآلي هو جهاز إلكتروني للتحكم في كم هائل من البيانات Data وتخزينها ومعالجتها وإخراج نتائجها عند الحاجة",1),
+tf("مدير نظم الكمبيوتر هو من يُقيم أنظمة حاسبات المؤسسة وتوصياته لتحسين كفاءة العمل",1),
+tf("الفقرة Paragraph هي نص أو جزء من النص تنتهي بالضغط على مفتاح الإدخال إنتر",1),
+mc("من أنواع أجهزة الحاسب الآلي …",["نظام التشغيل ، برامج التطبيقات ، لغات البرمجة","الحواسيب الشخصية ، الحواسيب المحمولة ، الحواسيب الخادمة ، الحواسيب العملاقة / الرئيسية","النواة ، الشاشة ، لوحة المفاتيح","وحدات التخزين ، برامج الحاسب ، مكونات الحاسب الأساسية"],1),
+mc("من مهام مطور الويب",["يقوم بإنشاء أنظمة لحماية شبكات المعلومات من الهجمات السيبرانية وغيرها من الخروقات الأمنية","يُقيم أنظمة حاسبات المؤسسة وتوصياته لتحسين كفاءة العمل","يُنشئ برامج ويختبرها ويصونها ويطورها","يُنشئ البنية التقنية لمواقع الويب والتأكد من سهولة الوصول لصفحات الموقع والتعامل مع المتصفحات"],3),
+mc("يُعد الفلاش ميمورى من …",["وحدات التخزين","برامج الحاسب","مكونات الحاسب الأساسية","المسئول عن المعالجة"],0),
+mc("الجزء الأساسي لنظام التشغيل وتتحكم في معظم العمليات التي تمر بها …",["النواة","الشاشة","لوحة المفاتيح","برامج Office"],0),
+mc("حرف أو أكثر يتبعها مسافة ولا يتخللها مسافة",["الفقرة Paragraph","مستند Word","الكلمة Word","شريط الحالة Status Bar"],2),
+mc("أي مما يلي من وحدات الإخراج؟",["الماسح الضوئي","لوحة المفاتيح","الطابعة","الميكروفون"],2),
+mc("ذاكرة ROM تُعد من الذاكرة:",["المؤقتة التي تفقد بياناتها","الدائمة التي لا تتأثر بانقطاع الكهرباء","خصوصًا للطباعة","للتخزين الخارجي"],1),
+mc("أي مما يلي من برامج النظم System Programs؟",["Microsoft Word","Microsoft Excel","نظام التشغيل Windows","PowerPoint"],2),
+mc("أي من الوظائف التالية مسؤول عن تصميم وتطوير واختبار مكونات الكمبيوتر المادية مثل اللوحات والدوائر؟",["مطور البرامج","مسؤول قاعدة البيانات","محلل نظم الكمبيوتر","مهندس أجهزة الكمبيوتر"],3),
+mc("أي مما يلي يمثل مجموعة الأسطر المنتهية بالضغط على مفتاح Enter؟",["السطر","الفقرة","الصفحة","الملف"],1),
+/* أسئلة مضافة */
+mc("برنامج Word هو أحد برامج مجموعة …",["Office","نظم التشغيل","لغات البرمجة","وحدات الإخراج"],0),
+mc("يُستخدم الأمر حفظ باسم Save As في …",["إجراء التدقيق الإملائي والنحوي","تخزين الملفات بتنسيقات أخرى","الإشارة إلى نقطة الإدراج","تشغيل الطابعة"],1),
+mc("يُحفظ الملف (المستند المكتوب) مؤقتاً في ذاكرة … لحين تخزينه وحفظه",["ROM","RAM","الفلاش ميمورى","الطابعة"],1),
+tf("الطابعة من وحدات الإخراج",1),
+tf("Microsoft Word من برامج النظم System Programs",0)
+]},
+cy:{name:"اختبار الأمن السيبراني",items:[
+tf("يرتبط مبدأ النزاهة بجعل البيانات متاحة ومتوفرة وقابلة للاستخدام دائماً وفي أي وقت من قبل الأشخاص الذين لديهم سلطة القيام بهذا",0),
+tf("من أهداف الأمن السيبراني مقاومة البرمجيات الخبيثة وما تستهدفه من إحداث أضرار بالغة بالمستخدمين وأنظمة المعلومات",1),
+tf("تُعد الهجمات السيبرانية وأخطاء البيانات من المصادر الداخلية للمخاطر الأمنية السيبرانية",0),
+tf("يرتبط مبدأ السرية بحماية البيانات دقيقة وسليمة من أي تعديل أو تغيير غير مُصرح به من قبل أي مخترق أو شخص ليس لديه صلاحيات هذا الفعل",0),
+tf("النسخ الاحتياطي يعني استخدام المواقع الإلكترونية الموثوق بها عند تقديم معلومات شخصية",0),
+tf("يُستخدم الذكاء الاصطناعي في مجال الأمن السيبراني لإحباط مجموعة واسعة من الهجمات السيبرانية",1),
+tf("تُعد المراقبة والموثوقية وبروتوكولات التحقق والتشفير من إجراءات تعزيز الأمن السيبراني",1),
+tf("يُساعد الأمن السيبراني المؤسسات والشركات في الحفاظ على سمعتها، وحمايتها من هجمات البرامج الضارة",1),
+tf("يُعد تشفير البيانات من التقنيات المستخدمة لمنع أي وصول غير مصرح به إلى البيانات والمعلومات والأجهزة",1),
+tf("إذا كان الموقع الإلكتروني على شبكة الإنترنت يتضمن https في بدايته، فهذا يعني أن هذا الموقع آمن وموثوق به",1),
+mc("من خصائص الأمن السيبراني",["تحديد إجراءات العمل في الشبكات المعلوماتية","تدمير المواقع الإلكترونية المشبوهة","تحديد إمكانية الوصول إلى النظام","الدعم من الإدارة العليا"],0),
+mc("يُعرف … بأنه حماية المعلومات ونظم المعلومات من الوصول لغير المصرح لهم والاستخدام والإفصاح والتعديل وإحداث الخلل أو التدمير.",["الأمن السيبراني","أمن المعلومات","السرية Confidentiality","أمن العمليات / إدارة وحماية البيانات"],1),
+mc("أكمل: يتمثل خطر … في قدرة أحد الأطراف على الاستماع للبيانات المتنقلة بين المستخدم والمضيف، وهذا يعني سرقة المعلومات من النظام.",["التنصت Eavesdropping","التصيد الاحتيالي / الخداع Phishing","الإعلانات Adware","المُجندين / التابعين للدول State-sponsored Attackers"],0),
+mc("أي مما يلي من القطاعات الحيوية للدولة المعرضة للمخاطر السيبرانية؟",["خطر اختراق وتخريب البنية التحتية للاتصالات وتكنولوجيا المعلومات","قطاع المياه والمرافق العامة والحكومة الإلكترونية","التطور المستمر وسرعة تغيير أساليب الهجوم","خطر الإرهاب والحرب السيبرانية"],1),
+mc("هجمات … هي الهجمات التي تتم من خلال برمجيات خبيثة Malware لكي تخرب أو تدمر أو تقوم بفعل غير مصرح به على أنظمة المستخدمين.",["المُجندين / التابعين للدول State-sponsored Attackers","التجسس Spyware","التصيد الاحتيالي / الخداع Phishing","البرمجيات الخبيثة Malware"],3),
+mc("أكمل: تُعد برامج … نوعاً من البرمجيات الخبيثة التي تقوم بتسجيل بيانات المستخدم وأنشطته المختلفة على الجهاز أو النظام.",["هجوم حجب الخدمة Denial of Service – DoS","الإعلانات Adware","التجسس Spyware","المُجندين / التابعين للدول State-sponsored Attackers"],2),
+mc("للحماية من خطر سرقة كلمة المرور يتم — اختر ما يناسبها:",["إيقاف أمر تشغيل البرامج النصية للصفحات","استخدام المواقع الإلكترونية الموثوقة","تطبيق نظام المصادقة الثنائية","تثبيت برامج (VPN)"],2),
+mc("أي مما يلي من العناصر الرئيسية لخطورة التهديدات السيبرانية؟",["خطر سرقة الهوية الرقمية والبيانات الخاصة","قطاع الطاقة (الكهرباء والبترول والغاز الطبيعي)","قطاع الاتصالات وتكنولوجيا المعلومات","حجم الأضرار والخسائر الفادحة"],3),
+mc("أي مما يلي من مهام المركز الوطني للاستعداد لطوارئ الحاسب والشبكات (EG-CERT)؟",["بناء وتنمية الثقافة والوعي بأهمية الأمن السيبراني وأمن المعلومات","خطر اختراق وتخريب البنية التحتية للاتصالات وتكنولوجيا المعلومات","خطر الإرهاب والحرب السيبرانية","قطاع المياه والمرافق العامة والحكومة الإلكترونية"],0),
+mc("أكمل: من أبعاد الأمن السيبراني … ، … ، … ، … ، …",["رفع كفاءة الأشخاص المختصين بمكافحة الجرائم السيبرانية ، تنمية الوعي المجتمعي بخطورة الجرائم السيبرانية ، معاقبة مرتكبي الجرائم السيبرانية بالعقوبات الرادعة","الشمولية ، الوقائية ، الاستمرارية ، المواكبة","البعد التقني ، البعد السياسي ، البعد الاقتصادي ، البعد الاجتماعي ، البعد العسكري/الأمني","المستوى الاستراتيجي ، المستوى التكتيكي ، المستوى التشغيلي"],2),
+/* أسئلة مضافة */
+mc("حماية البيانات من أي تعديل أو تغيير غير مصرح به يرتبط بمبدأ …",["السرية","النزاهة","التوافر","التشفير"],1),
+mc("من التقنيات المستخدمة لمنع أي وصول غير مصرح به إلى البيانات والمعلومات والأجهزة …",["الإعلانات Adware","التنصت Eavesdropping","تشفير البيانات","هجوم حجب الخدمة DoS"],2),
+mc("من إجراءات تعزيز الأمن السيبراني …",["التنصت والإعلانات","المراقبة والموثوقية وبروتوكولات التحقق والتشفير","تدمير المواقع الإلكترونية المشبوهة","هجمات حجب الخدمة"],1),
+tf("برامج التجسس Spyware نوع من البرمجيات الخبيثة التي تقوم بتسجيل بيانات المستخدم وأنشطته على الجهاز أو النظام",1),
+tf("يتمثل خطر التصيد الاحتيالي Phishing في قدرة أحد الأطراف على الاستماع للبيانات المتنقلة بين المستخدم والمضيف",0)
+]}};
+
+const $=id=>document.getElementById(id);
+let ex,i,ans,cur;
+function shuf(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function build(items){return shuf(items).map(it=>{if(it.o===TF)return it;const idx=shuf(it.o.map((_,k)=>k));return{q:it.q,t:it.t,o:idx.map(k=>it.o[k]),a:idx.indexOf(it.a)}})}
+function show(id){$("ask").hidden=true;["home","quiz","res"].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+function start(k){ex=EXAMS[k];ex.key=k;cur=build(ex.items);i=0;ans=[];show("quiz");$("name").textContent=ex.name;render()}
+function render(){
+  const it=cur[i];
+  $("count").textContent="السؤال "+(i+1)+" من "+cur.length;
+  $("prog").style.width=(ans.filter(x=>x!==undefined).length/cur.length*100)+"%";
+  $("kind").textContent=it.t;$("q").textContent=it.q;
+  $("fb").hidden=true;$("next").hidden=true;$("prev").disabled=i===0;
+  const box=$("opts");box.innerHTML="";
+  it.o.forEach((t,n)=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>answer(n);box.appendChild(b)});
+  if(ans[i]!==undefined)paint(ans[i]);
+}
+function answer(n){if(ans[i]!==undefined)return;ans[i]=n;paint(n);$("prog").style.width=(ans.filter(x=>x!==undefined).length/cur.length*100)+"%"}
+function paint(n){
+  const it=cur[i],bs=$("opts").children,fb=$("fb");
+  for(const b of bs)b.disabled=true;
+  bs[it.a].classList.add("ok");
+  fb.hidden=false;
+  if(n===it.a){fb.className="fb ok";fb.textContent="إجابة صحيحة ✓"}
+  else{bs[n].classList.add("bad");fb.className="fb bad";fb.textContent="إجابة خاطئة ✗ — الإجابة الصحيحة: "+it.o[it.a]}
+  const nx=$("next");nx.hidden=false;nx.textContent=i===cur.length-1?"عرض النتيجة":"السؤال التالي";
+}
+$("next").onclick=()=>{if(i<cur.length-1){i++;render()}else finish()};
+$("prev").onclick=()=>{if(i>0){i--;render()}};
+$("homeBtn").onclick=()=>{if(ans.some(x=>x!==undefined))$("ask").hidden=false;else show("home")};
+$("yes").onclick=()=>show("home");
+$("no").onclick=()=>{$("ask").hidden=true};
+function finish(){
+  let score=0;const wrongs=[];
+  cur.forEach((it,k)=>{if(ans[k]===it.a)score++;else wrongs.push({it,n:ans[k]})});
+  show("res");$("rname").textContent=ex.name;
+  const t=cur.length,p=Math.round(score/t*100);
+  $("score").textContent=score+" / "+t+" ("+p+"%)";
+  $("msg").textContent=p>=85?"ممتاز! مستوى رائع.":p>=65?"جيد، راجع الأسئلة التي أخطأت فيها.":"تحتاج إلى مراجعة، راجع الأخطاء أدناه ثم أعد المحاولة.";
+  $("rh").textContent=wrongs.length?"الأسئلة التي أخطأت فيها ("+wrongs.length+")":"";
+  const rev=$("rev");rev.innerHTML="";rev.hidden=!wrongs.length;
+  wrongs.forEach((w,k)=>{
+    const d=document.createElement("div");d.className="rev";
+    const a=document.createElement("p");a.textContent=(k+1)+") "+w.it.q;a.style.fontWeight="600";
+    const b=document.createElement("p");b.className="wrong";b.textContent="إجابتك: "+(w.n===undefined?"لم تُجب":w.it.o[w.n]);
+    const c=document.createElement("p");c.className="right";c.textContent="الصحيح: "+w.it.o[w.it.a];
+    d.append(a,b,c);rev.appendChild(d);
+  });
+}
+document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>start(b.dataset.k));
+$("again").onclick=()=>start(ex.key);
+$("menu").onclick=()=>show("home");
+</script>
+</body>
+</html>
